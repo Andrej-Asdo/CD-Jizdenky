@@ -26,7 +26,7 @@ public class Train implements DomainEntity<Long>{
             joinColumns = @JoinColumn(name = "train_number"),
             inverseJoinColumns = @JoinColumn(name = "ticket_number")
     )
-    private Set<Ticket> tickets = new HashSet<>();
+    private Set<Ticket> tickets;
 
     public Train(Long trainNumber, String type, String initialStation, String finalStation) {
         this.trainNumber = trainNumber;

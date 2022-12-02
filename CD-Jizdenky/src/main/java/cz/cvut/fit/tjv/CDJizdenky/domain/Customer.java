@@ -28,7 +28,7 @@ public class Customer implements DomainEntity<Long> {
     @Column(name = "discount")
     private boolean discount;
 
-    @OneToMany(mappedBy = "ticketNumber")
+    @OneToMany(mappedBy = "travellingCustomer")
     private Collection<Ticket> myTickets;
 
     public Customer(Long customerID, String firstName, String lastName, Date birthDate, boolean discount) {
