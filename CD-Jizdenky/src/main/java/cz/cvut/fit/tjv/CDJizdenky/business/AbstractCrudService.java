@@ -1,7 +1,9 @@
 package cz.cvut.fit.tjv.CDJizdenky.business;
 
-import cz.cvut.fit.tjv.CDJizdenky.dao.CrudRepository;
+
 import cz.cvut.fit.tjv.CDJizdenky.domain.DomainEntity;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.CrudRepository;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -20,6 +22,7 @@ public abstract class AbstractCrudService<E extends DomainEntity<K>, K> {
         this.repository = repository;
     }
 
+
     /**
      * Attempts to store a new entity. Throws an exception if entity with the same key exists.
      * @param entity entity to be stored
@@ -27,17 +30,17 @@ public abstract class AbstractCrudService<E extends DomainEntity<K>, K> {
      * @throws EntityStateException when entity with the same key already exists
      */
     public E create(E entity) throws EntityStateException{
-        if(repository.existsByID(entity.getID()))
+        if(repository.existsById(entity.getID()))
             throw new EntityStateException(entity);
         return repository.save(entity);
     }
 
-    public Optional<E> readByID(K id){
-        return repository.findbyID(id);
+    public Optional<E> readById(K id){
+        return repository.findById(id);
     }
 
     public Collection<E> readAll(){
-        return repository.findAll();
+        return (Collection<E>) repository.findAll();
     }
 
     /**
@@ -47,14 +50,14 @@ public abstract class AbstractCrudService<E extends DomainEntity<K>, K> {
      * @throws EntityStateException if the entity cannot be found
      */
     public E update(E entity) throws EntityStateException{
-        if(repository.existsByID(entity.getID()))
+        if(repository.existsById(entity.getID()))
             return repository.save(entity);
         else
             throw new EntityStateException();
     }
 
-    public void deleteByID(K id)
+    public void deleteById(K id)
     {
-        repository.deleteByID(id);
+        repository.deleteById(id);
     }
 }
