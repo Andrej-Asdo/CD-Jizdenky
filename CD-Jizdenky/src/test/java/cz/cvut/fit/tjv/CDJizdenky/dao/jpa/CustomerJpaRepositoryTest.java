@@ -117,7 +117,7 @@ public class CustomerJpaRepositoryTest {
     @Test
     void queryTicketsByTrain()
     {
-        /*t1.addTrain(tr1);
+        t1.addTrain(tr1);
         t2.addTrain(tr1);
 
         // Save trains
@@ -131,8 +131,10 @@ public class CustomerJpaRepositoryTest {
         ticketJpaRepository.save(t2);
 
 
-        var ret = ticketJpaRepository.findAllByTrain(1L);
-        Assertions.assertEquals(2, ret.size());*/
+        var ret = ticketJpaRepository.findAllByTrains(tr1);
+        Assertions.assertEquals(2, ret.size());
+        Assertions.assertTrue(ret.contains(t1));
+        Assertions.assertTrue(ret.contains(t2));
     }
 
 }
