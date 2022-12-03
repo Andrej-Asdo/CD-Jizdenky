@@ -14,6 +14,7 @@ import java.util.Date;
 public class Customer implements DomainEntity<Long> {
     /* Primary key of a customer */
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long customerID;
 
     @Column(name = "first_name")
@@ -33,6 +34,13 @@ public class Customer implements DomainEntity<Long> {
 
     public Customer(Long customerID, String firstName, String lastName, Date birthDate, boolean discount) {
         this.customerID = customerID;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.birthDate = birthDate;
+        this.discount = discount;
+    }
+
+    public Customer(String firstName, String lastName, Date birthDate, boolean discount) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.birthDate = birthDate;

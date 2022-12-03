@@ -30,7 +30,7 @@ public abstract class AbstractCrudService<E extends DomainEntity<K>, K> {
      * @throws EntityStateException when entity with the same key already exists
      */
     public E create(E entity) throws EntityStateException{
-        if(repository.existsById(entity.getID()))
+        if(entity.getID() != null && repository.existsById(entity.getID()))
             throw new EntityStateException(entity);
         return repository.save(entity);
     }

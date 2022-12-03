@@ -11,6 +11,6 @@ public class CustomerToEntity implements Function<CustomerDto, Customer> {
 
     @Override
     public Customer apply(CustomerDto customerDto) {
-        return new Customer(5L, customerDto.getFirstName(), customerDto.getLastName(), customerDto.getBirthDate(), customerDto.isDiscount());
+        return new Customer(customerDto.getFirstName(), customerDto.getLastName(), customerDto.getBirthDate(), customerDto.isDiscount());
     }
 }

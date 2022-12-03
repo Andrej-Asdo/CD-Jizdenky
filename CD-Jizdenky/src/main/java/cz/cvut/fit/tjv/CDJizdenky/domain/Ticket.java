@@ -8,6 +8,7 @@ import java.util.*;
 public class Ticket implements DomainEntity<Long>{
     /* A primary key of a Ticket */
     @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long ticketNumber;
 
     @Column(name = "class")
@@ -39,6 +40,15 @@ public class Ticket implements DomainEntity<Long>{
 
     public Ticket(Long ticketNumber, Integer travelClass, Date validity, Integer price, String startStation, String endStation, Customer travellingCustomer) {
         this.ticketNumber = ticketNumber;
+        this.travelClass = travelClass;
+        this.validity = validity;
+        this.price = price;
+        this.startStation = startStation;
+        this.endStation = endStation;
+        this.travellingCustomer = travellingCustomer;
+    }
+
+    public Ticket(Integer travelClass, Date validity, Integer price, String startStation, String endStation, Customer travellingCustomer) {
         this.travelClass = travelClass;
         this.validity = validity;
         this.price = price;
