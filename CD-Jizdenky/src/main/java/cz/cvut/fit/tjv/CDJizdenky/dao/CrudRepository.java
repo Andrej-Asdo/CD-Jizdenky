@@ -20,7 +20,7 @@ public interface CrudRepository<T, ID> {
      * @return the entity with given id or empty if none found.
      * @throws IllegalArgumentException if id is null.
      */
-    Optional<T> findbyID(ID id);
+    Optional<T> findById(ID id);
 
     /**
      * Checks if an entity with given ID exists.
@@ -29,7 +29,7 @@ public interface CrudRepository<T, ID> {
      * @return true if the entity with given ID exists, false otherwise.
      * @throws IllegalArgumentException if id is null
      */
-    boolean existsByID(ID id);
+    boolean existsById(ID id);
 
     /**
      * Returns all instances of the type
@@ -44,6 +44,6 @@ public interface CrudRepository<T, ID> {
      * @param id must not be null.
      * @throws IllegalArgumentException if id is null.
      */
-    void deleteByID(ID id);
+    void deleteById(ID id);
 
 }

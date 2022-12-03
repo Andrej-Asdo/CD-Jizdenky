@@ -18,6 +18,5 @@ public interface TicketJpaRepository extends JpaRepository<Ticket, Long> {
 
     Collection<Ticket> findAllByTravellingCustomer(Customer travellingCustomer);
 
-    @Query("select ti from Ticket ti join Train tr where :train_id in ti.trains")
-    Collection<Ticket> findAllByTrain(@Param("train_id") Long train_id);
+    Collection<Ticket> findAllByTrains(Train train);
 }
