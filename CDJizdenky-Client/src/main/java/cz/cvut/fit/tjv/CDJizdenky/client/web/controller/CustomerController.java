@@ -1,0 +1,11 @@
+package cz.cvut.fit.tjv.CDJizdenky.client.web.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+/*@Controller
+@RequestMapping("/customers")
+public class CustomerController {
+
+}
+*/
