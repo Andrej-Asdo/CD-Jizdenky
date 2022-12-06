@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>All Customers</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Customers</h2>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>First name</th>
+                    <th>Last name</th>
+                    <th>Birth Date</th>
+                    <th>Discount</th>
+                    <th>Options</th>
+                </tr>
+                </thead>
+                <tr th:each="customer: ${customers}">
+                    <td th:text="${customer.getCustomerId()}"></td>
+                    <td th:text="${customer.getFirstName()}"></td>
+                    <td th:text="${customer.getLastName()}"></td>
+                    <td th:text="${customer.getBirthDate()}"></td>
+                    <td th:text="${customer.isDiscount()}"></td>
+                    <td><a href="#" th:href="@{'/customers/edit?id=' + ${customer.getCustomerId()}}">Edit</a></td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
