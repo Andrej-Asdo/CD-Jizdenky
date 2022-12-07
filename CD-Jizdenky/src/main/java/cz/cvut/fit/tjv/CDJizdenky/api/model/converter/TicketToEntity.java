@@ -19,6 +19,6 @@ public class TicketToEntity implements Function<TicketDto, Ticket> {
     public Ticket apply(TicketDto ticketDto) {
         Optional<Customer> c = customerService.readById(ticketDto.getCustomerId());
         // Create throw exception
-        return new Ticket(ticketDto.getTravelClass(), ticketDto.getValidity(), ticketDto.getPrice(), ticketDto.getStartStation(), ticketDto.getEndStation(), c.get() );
+        return new Ticket(ticketDto.getTicketNumber(),ticketDto.getTravelClass(), ticketDto.getValidity(), ticketDto.getPrice(), ticketDto.getStartStation(), ticketDto.getEndStation(), c.get() );
     }
 }

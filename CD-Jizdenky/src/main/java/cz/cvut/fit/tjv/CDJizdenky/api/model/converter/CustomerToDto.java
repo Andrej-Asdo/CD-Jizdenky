@@ -12,6 +12,7 @@ public class CustomerToDto implements Function<Customer, CustomerDto> {
     @Override
     public CustomerDto apply(Customer customer) {
         CustomerDto ret = new CustomerDto();
+        ret.setCustomerId(customer.getID());
         ret.setFirstName(customer.getFirstName());
         ret.setLastName(customer.getLastName());
         ret.setDiscount(customer.isDiscount());

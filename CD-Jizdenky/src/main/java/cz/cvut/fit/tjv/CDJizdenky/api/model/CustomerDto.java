@@ -3,11 +3,20 @@ package cz.cvut.fit.tjv.CDJizdenky.api.model;
 import java.util.Date;
 
 public class CustomerDto {
+
+    private Long customerId = null;
     private String firstName;
     private String lastName;
     private Date birthDate;
     private boolean discount;
 
+    public Long getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(Long customerId) {
+        this.customerId = customerId;
+    }
     public String getFirstName() {
         return firstName;
     }

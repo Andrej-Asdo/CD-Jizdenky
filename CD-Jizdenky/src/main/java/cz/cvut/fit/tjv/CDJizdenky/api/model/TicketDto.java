@@ -3,6 +3,8 @@ package cz.cvut.fit.tjv.CDJizdenky.api.model;
 import java.util.Date;
 
 public class TicketDto {
+
+    private Long ticketNumber = null;
     private Integer travelClass;
     private Date validity;
     private Integer price;
@@ -10,6 +12,13 @@ public class TicketDto {
     private String endStation;
     private Long customerId;
 
+    public Long getTicketNumber() {
+        return ticketNumber;
+    }
+
+    public void setTicketNumber(Long ticketNumber) {
+        this.ticketNumber = ticketNumber;
+    }
     public Integer getTravelClass() {
         return travelClass;
     }

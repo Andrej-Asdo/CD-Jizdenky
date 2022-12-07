@@ -11,6 +11,7 @@ public class TicketToDto implements Function<Ticket, TicketDto> {
     @Override
     public TicketDto apply(Ticket ticket) {
         TicketDto ret = new TicketDto();
+        ret.setTicketNumber(ticket.getID());
         ret.setTravelClass(ticket.getTravelClass());
         ret.setPrice(ticket.getPrice());
         ret.setValidity(ticket.getValidity());
