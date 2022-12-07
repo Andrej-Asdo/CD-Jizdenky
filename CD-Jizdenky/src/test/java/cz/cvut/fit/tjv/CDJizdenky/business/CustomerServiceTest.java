@@ -37,7 +37,9 @@ public class CustomerServiceTest {
         Mockito.when(ticketRepository.findById(t1.getID())).thenReturn(Optional.of(t1));
         Mockito.when(ticketRepository.existsById(5L)).thenReturn(true);
 
+        ticketService.update(t1);
+
         Mockito.verify(ticketRepository, Mockito.times(1)).save(t1);
-        Assertions.assertEquals(c1, t1.getTravellingCustomer());
+        Assertions.assertEquals(c1, ticketService.readById(5L).get().getTravellingCustomer());
     }
 }
