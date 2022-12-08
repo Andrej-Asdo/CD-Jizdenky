@@ -1,6 +1,10 @@
 package cz.cvut.fit.tjv.CDJizdenky.api.model;
 
+import cz.cvut.fit.tjv.CDJizdenky.domain.Train;
+
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 public class TicketDto {
 
@@ -11,6 +15,8 @@ public class TicketDto {
     private String startStation;
     private String endStation;
     private Long customerId;
+
+    private Set<Long> trains = new HashSet<>();
 
     public Long getTicketNumber() {
         return ticketNumber;
@@ -65,5 +71,18 @@ public class TicketDto {
 
     public void setCustomerId(Long customerId) {
         this.customerId = customerId;
+    }
+
+    public Set<Long> getTrains() {
+        return trains;
+    }
+
+    public void setTrains(Set<Long> trains){
+        this.trains = trains;
+    }
+
+    public void addTrain(Long trainNumber)
+    {
+        this.trains.add(trainNumber);
     }
 }

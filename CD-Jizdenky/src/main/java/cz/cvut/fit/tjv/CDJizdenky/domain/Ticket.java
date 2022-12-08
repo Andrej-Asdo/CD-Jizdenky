@@ -36,7 +36,7 @@ public class Ticket implements DomainEntity<Long>{
             joinColumns = @JoinColumn(name = "ticket_number"),
             inverseJoinColumns = @JoinColumn(name = "train_number")
     )
-    private final Set<Train> trains = new HashSet<>();
+    private Set<Train> trains = new HashSet<>();
 
     public Ticket(Long ticketNumber, Integer travelClass, Date validity, Integer price, String startStation, String endStation, Customer travellingCustomer) {
         this.ticketNumber = ticketNumber;
@@ -55,6 +55,16 @@ public class Ticket implements DomainEntity<Long>{
         this.startStation = startStation;
         this.endStation = endStation;
         this.travellingCustomer = travellingCustomer;
+    }
+
+    public Ticket(Long ticketNumber, Integer travelClass, Date validity, Integer price, String startStation, String endStation, Customer travellingCustomer, Set<Train> trains) {
+        this.travelClass = travelClass;
+        this.validity = validity;
+        this.price = price;
+        this.startStation = startStation;
+        this.endStation = endStation;
+        this.travellingCustomer = travellingCustomer;
+        this.trains = trains;
     }
 
     public Ticket(){

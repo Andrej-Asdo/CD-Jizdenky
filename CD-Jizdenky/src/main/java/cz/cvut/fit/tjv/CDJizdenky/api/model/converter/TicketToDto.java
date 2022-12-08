@@ -18,6 +18,10 @@ public class TicketToDto implements Function<Ticket, TicketDto> {
         ret.setStartStation(ticket.getStartStation());
         ret.setEndStation(ticket.getEndStation());
         ret.setCustomerId(ticket.getTravellingCustomer().getID());
+        for(var train : ticket.getTrains())
+        {
+            ret.addTrain(train.getID());
+        }
         return null;
     }
 }
