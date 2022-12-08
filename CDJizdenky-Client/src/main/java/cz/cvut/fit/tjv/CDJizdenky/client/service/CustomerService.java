@@ -29,7 +29,7 @@ public class CustomerService {
         customerClient.setCurrentCustomer(id);
     }
 
-    public boolean isCurrentPostSet() {
+    public boolean isCurrentCustomerSet() {
         return currentCustomerSet;
     }
 

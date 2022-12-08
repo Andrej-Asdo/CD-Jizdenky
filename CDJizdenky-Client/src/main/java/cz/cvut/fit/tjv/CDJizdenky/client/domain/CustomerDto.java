@@ -1,11 +1,14 @@
 package cz.cvut.fit.tjv.CDJizdenky.client.domain;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.util.Date;
 
 public class CustomerDto {
     private Long customerId;
     private String firstName;
     private String lastName;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date birthDate;
     private boolean discount;
 
