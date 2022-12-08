@@ -22,6 +22,6 @@ public class TicketToDto implements Function<Ticket, TicketDto> {
         {
             ret.addTrain(train.getID());
         }
-        return null;
+        return ret;
     }
 }
