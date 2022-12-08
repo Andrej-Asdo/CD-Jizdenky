@@ -1,10 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>All Trains</title>
 </head>
 <body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Trains</h2>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Train number</th>
+                    <th>Type</th>
+                    <th>Initial station</th>
+                    <th>Final station</th>
+                    <th>Options</th>
+                </tr>
+                </thead>
+                <tr th:each="train: ${trains}">
+                    <td th:text="${train.getTrainNumber()}"></td>
+                    <td th:text="${train.getType()}"></td>
+                    <td th:text="${train.getInitialStation()}"></td>
+                    <td th:text="${train.getFinalStation()}"></td>
+                    <td><a href="#" th:href="@{'/trains/edit?id=' + ${train.getTrainNumber()}}">Edit</a></td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
