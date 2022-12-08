@@ -1,10 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Add a customer</title>
 </head>
 <body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Add a new customer</h2>
+            <div class="alert alert-success" th:if="${success}">
+                <span th:text="${successMessage}"></span>
+            </div>
+            <div class="alert alert-danger" th:if="${success == false}">
+                <span th:text="${errorMessage}"></span>
+            </div>
+            <form action="#" th:action="@{/customers/add}" th:object="${customerModel}" method="post">
+                <div class="form-floating">
+                    <input type="text" id="textContents" name="firstName" th:field="*{firstName}" class="form-control"/><br/>
+                    <label for="textContents">First Name</label>
+                </div>
+                <div class="form-floating">
+                    <input type="text" name="lastName" th:field="*{lastName}" class="form-control"/><br/>
+                    <label>Last Name</label>
+                </div>
+                <div class="form-floating col-md-4">
+                    <input type="date" name="birthDate" th:field="*{birthDate}" class="form-control"/><br/>
+                    <label>Birth Date</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" th:field="*{discount}">
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Discount</label>
+                </div>
+                <input style="margin-top: 2REM" type="submit" class="btn btn-primary"/>
+            </form>
+            <a th:href="@{/customers}">
+                <button style="margin-top: 2REM" class="btn btn-dark">Back to customers</button>
+            </a>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

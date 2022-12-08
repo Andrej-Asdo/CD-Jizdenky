@@ -1,10 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <title>All Tickets</title>
 </head>
 <body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Tickets</h2>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Class</th>
+                    <th>Start Station</th>
+                    <th>End Station</th>
+                    <th>Validity</th>
+                    <th>Customer</th>
+                    <th>Price</th>
+                    <th>Options</th>
+                </tr>
+                </thead>
+                <tr th:each="ticket: ${tickets}">
+                    <td th:text="${ticket.getTicketNumber()}"></td>
+                    <td th:text="${ticket.getTravelClass()}"></td>
+                    <td th:text="${ticket.getStartStation()}"></td>
+                    <td th:text="${ticket.getEndStation()}"></td>
+                    <td th:text="${ticket.getValidity()}"></td>
+                    <td th:text="${ticket.getCustomerId()}"></td>
+                    <td th:text="${ticket.getPrice()}"></td>
+                    <td><a href="#" th:href="@{'/tickets/edit?id=' + ${ticket.getTicketNumber()}}">Show details</a></td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
