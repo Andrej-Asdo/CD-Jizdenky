@@ -26,7 +26,7 @@ public class TicketService {
         return ticketClient.readAll();
     }
 
-    public void setCurrentTrain(long id) {
+    public void setCurrentTicket(long id) {
         currentTicketSet = true;
         ticketClient.setCurrentTicket(id);
     }
