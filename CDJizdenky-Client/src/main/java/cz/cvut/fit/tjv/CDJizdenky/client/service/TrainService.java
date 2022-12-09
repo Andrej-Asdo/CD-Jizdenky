@@ -26,12 +26,12 @@ public class TrainService {
         return trainClient.readAll();
     }
 
-    public void setCurrentCustomer(long id) {
+    public void setCurrentTrain(long id) {
         currentTrainSet = true;
-        trainClient.setCurrentCustomer(id);
+        trainClient.setCurrentTrain(id);
     }
 
-    public boolean isCurrentCustomerSet() {
+    public boolean isCurrentTrainSet() {
         return currentTrainSet;
     }
 
