@@ -8,10 +8,7 @@ import cz.cvut.fit.tjv.CDJizdenky.client.web.model.CustomerModel;
 import cz.cvut.fit.tjv.CDJizdenky.client.web.model.TrainModel;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
@@ -51,5 +48,54 @@ public class TrainController {
             model.addAttribute("customerModel", data);
         }
         return "trains/add";
+    }
+
+    @GetMapping("/edit")
+    public String editTrain(@RequestParam(value = "id", required = true) Long id, Model model){
+        trainService.setCurrentTrain(id);
+        if(trainService.isCurrentTrainSet())
+        {
+            var train = trainService.readOne();
+            model.addAttribute("trainModel", train.get());
+        }
+        else
+        {
+            model.addAttribute("errorMessage", "Train does not exist!");
+            model.addAttribute("success", false);
+        }
+        return "trains/edit";
+    }
+
+    @PostMapping("/edit")
+    public String editTrainSubmit(@RequestParam(value = "id", required = true) Long id, @ModelAttribute TrainModel data, Model model)
+    {
+        trainService.setCurrentTrain(id);
+        if(trainService.isCurrentTrainSet())
+        {
+            var train = trainService.readOne().get();
+            train.setType(data.getType());
+            train.setFinalStation(data.getFinalStation());
+            train.setInitialStation(data.getInitialStation());
+            model.addAttribute("trainModel", train);
+            model.addAttribute("success", true);
+            model.addAttribute("successMessage", "Train " + id + " successfully updated!");
+            trainService.update(train);
+        }
+        else
+        {
+            model.addAttribute("errorMessage", "Train does not exist!");
+            model.addAttribute("success", false);
+        }
+        return "trains/edit";
+    }
+
+    @GetMapping("/delete")
+    public String deleteTrain(@RequestParam(value = "id", required = true) Long id, @ModelAttribute TrainModel data, Model model){
+        trainService.setCurrentTrain(id);
+        if(trainService.isCurrentTrainSet())
+        {
+            trainService.deleteOne();
+        }
+        return getAll(model);
     }
 }

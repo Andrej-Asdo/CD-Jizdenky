@@ -37,7 +37,7 @@ public class TrainClient {
         return Arrays.asList(res);
     }
 
-    public void setCurrentCustomer(long id) {
+    public void setCurrentTrain(long id) {
         singleTrainEndpoint = singleEndpointTemplate.resolveTemplate("id", id);
     }
 
