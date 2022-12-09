@@ -58,6 +58,7 @@ public class Ticket implements DomainEntity<Long>{
     }
 
     public Ticket(Long ticketNumber, Integer travelClass, Date validity, Integer price, String startStation, String endStation, Customer travellingCustomer, Set<Train> trains) {
+        this.ticketNumber = ticketNumber;
         this.travelClass = travelClass;
         this.validity = validity;
         this.price = price;
