@@ -46,4 +46,44 @@ public class CustomerController {
         }
         return "customers/add";
     }
+
+    @GetMapping("/edit")
+    public String editCustomer(@RequestParam(value = "id", required = true) Long id, Model model){
+        customerService.setCurrentCustomer(id);
+        if(customerService.isCurrentCustomerSet())
+        {
+            var customer = customerService.readOne();
+            model.addAttribute("customerModel", customer.get());
+        }
+        else
+        {
+            model.addAttribute("errorMessage", "Customer does not exist!");
+            model.addAttribute("success", false);
+        }
+        return "customers/edit";
+    }
+
+    @PostMapping("/edit")
+    public String editCustomerSubmit(@RequestParam(value = "id", required = true) Long id, @ModelAttribute CustomerModel data, Model model)
+    {
+        customerService.setCurrentCustomer(id);
+        if(customerService.isCurrentCustomerSet())
+        {
+            var customer = customerService.readOne().get();
+            customer.setDiscount(data.isDiscount());
+            customer.setLastName(data.getLastName());
+            customer.setFirstName(data.getFirstName());
+            customer.setBirthDate(data.getBirthDate());
+            model.addAttribute("customerModel", customer);
+            model.addAttribute("success", true);
+            model.addAttribute("successMessage", "Customer " + id + " successfully updated!");
+            customerService.update(customer);
+        }
+        else
+        {
+            model.addAttribute("errorMessage", "Customer does not exist!");
+            model.addAttribute("success", false);
+        }
+        return "customers/edit";
+    }
 }
