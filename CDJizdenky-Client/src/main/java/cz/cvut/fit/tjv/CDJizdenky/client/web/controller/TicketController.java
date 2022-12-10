@@ -86,7 +86,7 @@ public class TicketController {
             ticket.setEndStation(data.getEndStation());
             ticket.setTrains(data.getTrains());
             var trains = trainService.readAll();
-            model.addAttribute("trainModel", ticket);
+            model.addAttribute("ticketModel", ticket);
             model.addAttribute("trains", trains);
             model.addAttribute("success", true);
             model.addAttribute("successMessage", "Ticket " + id + " successfully updated!");
@@ -94,7 +94,7 @@ public class TicketController {
         }
         else
         {
-            model.addAttribute("errorMessage", "Train does not exist!");
+            model.addAttribute("errorMessage", "Ticket does not exist!");
             model.addAttribute("success", false);
         }
         return "tickets/edit";

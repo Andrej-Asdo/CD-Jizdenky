@@ -52,7 +52,7 @@ public class TicketService {
             ticket.setPrice(price);
             ticket.setStartStation(startStation);
             ticket.setEndStation(endStation);
-            ticket.setCustomerId(customerId);
+            //ticket.setCustomerId(customerId);
             ticket.setTrains(trains);
             update(ticket);
         }

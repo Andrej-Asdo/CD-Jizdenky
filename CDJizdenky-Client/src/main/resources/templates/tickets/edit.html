@@ -27,7 +27,7 @@
           <label>End Station</label>
         </div>
         <div class="form-floating">
-          <input type="text" name="customerId" th:field="*{customerId}" class="form-control" disabled/><br/>
+          <input type="text" name="customerId" id="customerId" th:field="*{customerId}" class="form-control" disabled/><br/>
           <label>Customer ID</label>
         </div>
         <div class="form-floating">
@@ -56,8 +56,8 @@
         </div>
         <br>
         <div>
-          <select  class="select" multiple th:field="*{trains}">
-            <option th:each="train: ${trains}" th:value="${train.trainNumber}" th:text="${train.type}"></option>
+          <select  class="select col-md-8" multiple th:field="*{trains}">
+            <option th:each="train: ${trains}" th:value="${train.trainNumber}" th:text="${train.trainNumber} + ' ' + ${train.type} + ': ' + ${train.initialStation} + ' -- ' + ${train.finalStation}"></option>
           </select>
           <label class="form-label select-label">Add trains</label>
         </div>
