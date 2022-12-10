@@ -26,8 +26,9 @@
                     <td th:text="${train.getType()}"></td>
                     <td th:text="${train.getInitialStation()}"></td>
                     <td th:text="${train.getFinalStation()}"></td>
-                    <td><a href="#" th:href="@{'/trains/edit?id=' + ${train.getTrainNumber()}}">Edit</a>
-                        <a href="#" th:href="@{'/trains/tickets/' + ${train.getTrainNumber()}}">Tickets</a></td>
+                    <td><a href="#" th:href="@{'/trains/edit?id=' + ${train.getTrainNumber()}}"><i class="fa-solid fa-pen-to-square"></i></a>
+                        <a href="#" th:href="@{'/trains/tickets/' + ${train.getTrainNumber()}}"><i class="fa-solid fa-ticket"></i></a>
+                    </td>
                 </tr>
             </table>
 

@@ -32,7 +32,7 @@
                     <td th:text="${#dates.dayOfWeekNameShort(ticket.getValidity())} + ' ' + ${#dates.format(ticket.getValidity(), 'dd.MM.yyyy')}"></td>
                     <td th:text="${ticket.getCustomerId()}"></td>
                     <td th:text="${ticket.getPrice()}"></td>
-                    <td><a href="#" th:href="@{'/tickets/edit?id=' + ${ticket.getTicketNumber()}}">Show details</a></td>
+                    <td><a href="#" th:href="@{'/tickets/edit?id=' + ${ticket.getTicketNumber()}}"><i class="fa-solid fa-circle-info"></i></a></td>
                 </tr>
             </table>
 
