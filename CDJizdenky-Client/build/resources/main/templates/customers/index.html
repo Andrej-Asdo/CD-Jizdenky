@@ -26,7 +26,7 @@
                     <td th:text="${customer.getCustomerId()}"></td>
                     <td th:text="${customer.getFirstName()}"></td>
                     <td th:text="${customer.getLastName()}"></td>
-                    <td th:text="${customer.getBirthDate()}"></td>
+                    <td th:text="${#dates.format(customer.getBirthDate(), 'dd.MM.yyyy')}"></td>
                     <td th:text="${customer.isDiscount()}"></td>
                     <td><a href="#" th:href="@{'/customers/edit?id=' + ${customer.getCustomerId()}}">Edit</a></td>
                 </tr>

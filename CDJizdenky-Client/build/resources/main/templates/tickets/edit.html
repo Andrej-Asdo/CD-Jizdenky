@@ -55,11 +55,11 @@
           </div>
         </div>
         <br>
+        <h3>Add trains to the ticket</h3>
         <div>
-          <select  class="select col-md-8" multiple th:field="*{trains}">
+          <select  class="select col-md-8" style="" multiple th:field="*{trains}">
             <option th:each="train: ${trains}" th:value="${train.trainNumber}" th:text="${train.trainNumber} + ' ' + ${train.type} + ': ' + ${train.initialStation} + ' -- ' + ${train.finalStation}"></option>
           </select>
-          <label class="form-label select-label">Add trains</label>
         </div>
         <div style="margin-top: 2REM">
           <input  type="submit" class="btn btn-primary"/>
