@@ -1,5 +1,6 @@
 package cz.cvut.fit.tjv.CDJizdenky.client.api_client;
 
+import cz.cvut.fit.tjv.CDJizdenky.client.domain.TicketDto;
 import cz.cvut.fit.tjv.CDJizdenky.client.domain.TrainDto;
 import org.glassfish.jersey.logging.LoggingFeature;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,6 +18,7 @@ import java.util.logging.Level;
 @Component
 public class TrainClient {
     private WebTarget trainsEndpoint;
+    private WebTarget trainTicketsEndpoint;
     private WebTarget singleEndpointTemplate;
     private WebTarget singleTrainEndpoint;
 
@@ -24,6 +26,7 @@ public class TrainClient {
         var c = ClientBuilder.newClient().register(LoggingFeature.builder().level(Level.ALL).build());
         trainsEndpoint = c.target(apiUrl + "/trains");
         singleEndpointTemplate = trainsEndpoint.path("/{id}");
+        trainTicketsEndpoint = c.target(apiUrl + "/tickets/train/{id}");
     }
 
     public TrainDto create(TrainDto e) {
@@ -34,6 +37,13 @@ public class TrainClient {
     public Collection<TrainDto> readAll() {
         var res = trainsEndpoint.request(MediaType.APPLICATION_JSON_TYPE)
                 .get(TrainDto[].class);
+        return Arrays.asList(res);
+    }
+
+    public Collection<TicketDto> readAllTrainTickets(long id) {
+        WebTarget singleTrainTicket = trainTicketsEndpoint.resolveTemplate("id", id);
+        var res = singleTrainTicket.request(MediaType.APPLICATION_JSON_TYPE)
+                .get(TicketDto[].class);
         return Arrays.asList(res);
     }
 

@@ -3,6 +3,7 @@ package cz.cvut.fit.tjv.CDJizdenky.client.service;
 import cz.cvut.fit.tjv.CDJizdenky.client.api_client.CustomerClient;
 import cz.cvut.fit.tjv.CDJizdenky.client.api_client.TrainClient;
 import cz.cvut.fit.tjv.CDJizdenky.client.domain.CustomerDto;
+import cz.cvut.fit.tjv.CDJizdenky.client.domain.TicketDto;
 import cz.cvut.fit.tjv.CDJizdenky.client.domain.TrainDto;
 import org.springframework.stereotype.Service;
 
@@ -58,5 +59,9 @@ public class TrainService {
     public void deleteOne() {
         trainClient.deleteOne();
         currentTrainSet = false;
+    }
+
+    public Collection<TicketDto> readAllTrainTickets(Long Id) {
+        return trainClient.readAllTrainTickets(Id);
     }
 }

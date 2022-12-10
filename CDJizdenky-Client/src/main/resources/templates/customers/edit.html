@@ -34,7 +34,10 @@
           <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" th:field="*{discount}">
           <label class="form-check-label" for="flexSwitchCheckDefault">Discount</label>
         </div>
-        <input style="margin-top: 2REM" type="submit" class="btn btn-primary"/>
+        <div style="margin-top: 2REM">
+          <input  type="submit" class="btn btn-primary"/>
+          <a th:href="@{/trains/delete(id=${customerModel.getCustomerId()})}"><button type="button" class="btn btn-danger">Delete</button></a>
+        </div>
       </form>
       <a th:href="@{/customers}">
         <button style="margin-top: 2REM" class="btn btn-dark">Back to customers</button>

@@ -1,6 +1,7 @@
 package cz.cvut.fit.tjv.CDJizdenky.client.web.controller;
 
 import cz.cvut.fit.tjv.CDJizdenky.client.domain.CustomerDto;
+import cz.cvut.fit.tjv.CDJizdenky.client.domain.TicketDto;
 import cz.cvut.fit.tjv.CDJizdenky.client.domain.TrainDto;
 import cz.cvut.fit.tjv.CDJizdenky.client.service.CustomerService;
 import cz.cvut.fit.tjv.CDJizdenky.client.service.TrainService;
@@ -97,5 +98,13 @@ public class TrainController {
             trainService.deleteOne();
         }
         return getAll(model);
+    }
+
+    @GetMapping("/tickets/{id}")
+    public String getTicketsByTrain(@PathVariable Long id, Model model) {
+        Collection<TicketDto> tickets = trainService.readAllTrainTickets(id);
+        model.addAttribute("tickets", tickets);
+        model.addAttribute("trainID", id);
+        return "trains/bind-tickets";
     }
 }
