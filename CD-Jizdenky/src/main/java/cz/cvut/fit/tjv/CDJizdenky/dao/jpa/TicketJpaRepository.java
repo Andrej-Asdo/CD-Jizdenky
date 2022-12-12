@@ -1,14 +1,9 @@
 package cz.cvut.fit.tjv.CDJizdenky.dao.jpa;
 
-import cz.cvut.fit.tjv.CDJizdenky.dao.TicketRepository;
 import cz.cvut.fit.tjv.CDJizdenky.domain.Customer;
 import cz.cvut.fit.tjv.CDJizdenky.domain.Ticket;
 import cz.cvut.fit.tjv.CDJizdenky.domain.Train;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
