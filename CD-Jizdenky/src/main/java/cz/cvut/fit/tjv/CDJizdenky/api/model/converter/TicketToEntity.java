@@ -1,5 +1,6 @@
 package cz.cvut.fit.tjv.CDJizdenky.api.model.converter;
 
+import cz.cvut.fit.tjv.CDJizdenky.api.InvalidParamException;
 import cz.cvut.fit.tjv.CDJizdenky.api.model.TicketDto;
 import cz.cvut.fit.tjv.CDJizdenky.business.CustomerService;
 import cz.cvut.fit.tjv.CDJizdenky.business.TicketService;
@@ -9,7 +10,9 @@ import cz.cvut.fit.tjv.CDJizdenky.domain.Customer;
 import cz.cvut.fit.tjv.CDJizdenky.domain.Ticket;
 import cz.cvut.fit.tjv.CDJizdenky.domain.Train;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashSet;
 import java.util.Optional;
@@ -26,6 +29,8 @@ public class TicketToEntity implements Function<TicketDto, Ticket> {
     @Override
     public Ticket apply(TicketDto ticketDto) {
         Optional<Customer> c = customerService.readById(ticketDto.getCustomerId());
+        if(c.isEmpty())
+            throw new InvalidParamException("Customer does not exist!");
         // Add trains to the ticket
         Set<Train> trains = new HashSet<>();
         for(var trainNumber : ticketDto.getTrains())

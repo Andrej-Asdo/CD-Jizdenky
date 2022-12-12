@@ -23,7 +23,12 @@ public abstract class AbstractCrudController<E extends DomainEntity<ID>, D, ID> 
     @PostMapping
     public D create(@RequestBody D e)
     {
-        return toDtoConverter.apply(service.create(toEntityConverter.apply(e)));
+        try {
+            return toDtoConverter.apply(service.create(toEntityConverter.apply(e)));
+        }
+        catch(Exception ex) {
+            throw new InvalidParamException("Invalid parameters!");
+        }
     }
 
     @GetMapping("/{id}")
