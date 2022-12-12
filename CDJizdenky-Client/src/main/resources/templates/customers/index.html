@@ -9,6 +9,9 @@
 
 <div layout:fragment="content">
     <div class="row">
+        <div class="alert alert-success" th:if="${deleted}">
+            <span>Customer was successfully deleted!</span>
+        </div>
         <div class="col-md-12">
             <h2>Customers</h2>
             <table class="table">
@@ -28,7 +31,7 @@
                     <td th:text="${customer.getLastName()}"></td>
                     <td th:text="${#dates.format(customer.getBirthDate(), 'dd.MM.yyyy')}"></td>
                     <td th:text="${customer.isDiscount()}"></td>
-                    <td><a href="#" th:href="@{'/customers/edit?id=' + ${customer.getCustomerId()}}"><i class="fa-solid fa-pen-to-square"></i></a></td>
+                    <td><a class="icon-block" href="#" th:href="@{'/customers/edit?id=' + ${customer.getCustomerId()}}"><i style="color: black" class="fa-solid fa-pen-to-square"></i></a></td>
                 </tr>
             </table>
 

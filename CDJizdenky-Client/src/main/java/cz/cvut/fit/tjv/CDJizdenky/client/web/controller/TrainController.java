@@ -96,6 +96,7 @@ public class TrainController {
         if(trainService.isCurrentTrainSet())
         {
             trainService.deleteOne();
+            model.addAttribute("deleted", true);
         }
         return getAll(model);
     }

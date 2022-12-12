@@ -10,6 +10,9 @@
 <div layout:fragment="content">
     <div class="row">
         <div class="col-md-12">
+            <div class="alert alert-success" th:if="${deleted}">
+                <span>Train was successfully deleted!</span>
+            </div>
             <h2>Trains</h2>
             <table class="table">
                 <thead>
@@ -26,8 +29,8 @@
                     <td th:text="${train.getType()}"></td>
                     <td th:text="${train.getInitialStation()}"></td>
                     <td th:text="${train.getFinalStation()}"></td>
-                    <td><a href="#" th:href="@{'/trains/edit?id=' + ${train.getTrainNumber()}}"><i class="fa-solid fa-pen-to-square"></i></a>
-                        <a href="#" th:href="@{'/trains/tickets/' + ${train.getTrainNumber()}}"><i class="fa-solid fa-ticket"></i></a>
+                    <td><a href="#" th:href="@{'/trains/edit?id=' + ${train.getTrainNumber()}}"><i style="color: black" class="fa-solid fa-pen-to-square"></i></a>
+                        <a href="#" th:href="@{'/trains/tickets/' + ${train.getTrainNumber()}}"><i style="color: black" class="fa-solid fa-ticket"></i></a>
                     </td>
                 </tr>
             </table>

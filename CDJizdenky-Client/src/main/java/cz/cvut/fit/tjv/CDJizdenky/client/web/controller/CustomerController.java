@@ -3,6 +3,7 @@ package cz.cvut.fit.tjv.CDJizdenky.client.web.controller;
 import cz.cvut.fit.tjv.CDJizdenky.client.domain.CustomerDto;
 import cz.cvut.fit.tjv.CDJizdenky.client.service.CustomerService;
 import cz.cvut.fit.tjv.CDJizdenky.client.web.model.CustomerModel;
+import cz.cvut.fit.tjv.CDJizdenky.client.web.model.TrainModel;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -85,5 +86,16 @@ public class CustomerController {
             model.addAttribute("success", false);
         }
         return "customers/edit";
+    }
+
+    @GetMapping("/delete")
+    public String deleteCustomer(@RequestParam(value = "id", required = true) Long id, @ModelAttribute CustomerModel data, Model model){
+        customerService.setCurrentCustomer(id);
+        if(customerService.isCurrentCustomerSet())
+        {
+            customerService.deleteOne();
+            model.addAttribute("deleted", true);
+        }
+        return getAll(model);
     }
 }

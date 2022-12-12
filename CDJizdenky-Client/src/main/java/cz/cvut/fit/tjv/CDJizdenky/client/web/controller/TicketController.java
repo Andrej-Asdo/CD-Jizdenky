@@ -106,6 +106,7 @@ public class TicketController {
         if(ticketService.isCurrentTicketSet())
         {
             ticketService.deleteOne();
+            model.addAttribute("deleted", true);
         }
         return getAll(model);
     }
