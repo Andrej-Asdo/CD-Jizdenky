@@ -1,0 +1,17 @@
+package cz.cvut.fit.tjv.CDJizdenky.dao.jpa;
+
+import cz.cvut.fit.tjv.CDJizdenky.domain.Customer;
+import cz.cvut.fit.tjv.CDJizdenky.domain.Ticket;
+import cz.cvut.fit.tjv.CDJizdenky.domain.Train;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Collection;
+
+@Repository
+public interface TicketJpaRepository extends JpaRepository<Ticket, Long> {
+
+    Collection<Ticket> findAllByTravellingCustomer(Customer travellingCustomer);
+
+    Collection<Ticket> findAllByTrains(Train train);
+}
