@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Add a ticket</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Add a new ticket</h2>
+            <div class="alert alert-success" th:if="${success}">
+                <span th:text="${successMessage}"></span>
+            </div>
+            <div class="alert alert-danger" th:if="${success == false}">
+                <span th:text="${errorMessage}"></span>
+            </div>
+            <form action="#" th:action="@{/tickets/add}" th:object="${ticketModel}" method="post">
+                <div class="form-floating">
+                    <input type="text" id="textContents" name="startStation" th:field="*{startStation}" class="form-control"/><br/>
+                    <label for="textContents">Start Station</label>
+                </div>
+                <div class="form-floating">
+                    <input type="text" name="endStation" th:field="*{endStation}" class="form-control"/><br/>
+                    <label>End Station</label>
+                </div>
+                <div class="form-floating">
+                    <input type="text" name="customerId" th:field="*{customerId}" class="form-control"/><br/>
+                    <label>Customer ID</label>
+                </div>
+                <div class="form-floating">
+                    <input type="number" name="price" th:field="*{price}" class="form-control"/><br/>
+                    <label>Price</label>
+                </div>
+                <div class="form-floating col-md-4">
+                    <input type="date" name="travelDate" th:field="*{validity}" class="form-control"/><br/>
+                    <label>Travel Date</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1" th:value="1" th:field="*{travelClass}">
+                    <label class="form-check-label" for="flexRadioDefault1">
+                        1st Class
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" checked th:value="2" th:field="*{travelClass}" >
+                    <label class="form-check-label" for="flexRadioDefault2">
+                        2nd Class
+                    </label>
+                </div>
+                <input style="margin-top: 2REM" type="submit" class="btn btn-primary"/>
+            </form>
+            <a th:href="@{/tickets}">
+                <button style="margin-top: 2REM" class="btn btn-dark">Back to tickets</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

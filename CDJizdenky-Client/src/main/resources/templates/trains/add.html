@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Add a train</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Add a new train</h2>
+            <div class="alert alert-success" th:if="${success}">
+                <span th:text="${successMessage}"></span>
+            </div>
+            <div class="alert alert-danger" th:if="${success == false}">
+                <span th:text="${errorMessage}"></span>
+            </div>
+            <form action="#" th:action="@{/trains/add}" th:object="${trainModel}" method="post">
+                <div class="form-floating">
+                    <input type="text" id="textContents" name="trainNumber" th:field="*{trainNumber}" class="form-control"/><br/>
+                    <label for="textContents">Train Number</label>
+                </div>
+                <div class="form-floating">
+                    <input type="text" name="type" th:field="*{type}" class="form-control"/><br/>
+                    <label>Type</label>
+                </div>
+                <div class="form-floating">
+                    <input type="text" name="initialStation" th:field="*{initialStation}" class="form-control"/><br/>
+                    <label>Initial Station</label>
+                </div>
+                <div class="form-floating">
+                    <input type="text" name="finalStation" th:field="*{finalStation}" class="form-control"/><br/>
+                    <label>Final Station</label>
+                </div>
+                <input style="margin-top: 2REM" type="submit" class="btn btn-primary"/>
+            </form>
+            <a th:href="@{/trains}">
+                <button style="margin-top: 2REM" class="btn btn-dark">Back to trains</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>All Customers</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="alert alert-success" th:if="${deleted}">
+            <span>Customer was successfully deleted!</span>
+        </div>
+        <div class="col-md-12">
+            <div class="row">
+                <h2>Customers <i style="color: black" class="fa-solid fa-person-walking-luggage"></i></h2>
+            </div>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>First name</th>
+                    <th>Last name</th>
+                    <th>Birth Date</th>
+                    <th>Discount</th>
+                    <th>Options</th>
+                </tr>
+                </thead>
+                <tr th:each="customer: ${customers}">
+                    <td th:text="${customer.getCustomerId()}"></td>
+                    <td th:text="${customer.getFirstName()}"></td>
+                    <td th:text="${customer.getLastName()}"></td>
+                    <td th:text="${#dates.format(customer.getBirthDate(), 'dd.MM.yyyy')}"></td>
+                    <td th:text="${customer.isDiscount()}"></td>
+                    <td><a class="icon-block" href="#" th:href="@{'/customers/edit?id=' + ${customer.getCustomerId()}}"><i style="color: black" class="fa-solid fa-pen-to-square"></i></a></td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

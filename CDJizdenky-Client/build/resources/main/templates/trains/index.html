@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>All Trains</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="alert alert-success" th:if="${deleted}">
+                <span>Train was successfully deleted!</span>
+            </div>
+            <h2>Trains <i style="color: black" class="fa-solid fa-train-subway"></i></h2>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Train number</th>
+                    <th>Type</th>
+                    <th>Initial station</th>
+                    <th>Final station</th>
+                    <th>Options</th>
+                </tr>
+                </thead>
+                <tr th:each="train: ${trains}">
+                    <td th:text="${train.getTrainNumber()}"></td>
+                    <td th:text="${train.getType()}"></td>
+                    <td th:text="${train.getInitialStation()}"></td>
+                    <td th:text="${train.getFinalStation()}"></td>
+                    <td><a href="#" th:href="@{'/trains/edit?id=' + ${train.getTrainNumber()}}"><i style="color: black" class="fa-solid fa-pen-to-square"></i></a>
+                        <a href="#" th:href="@{'/trains/tickets/' + ${train.getTrainNumber()}}"><i style="color: black" class="fa-solid fa-ticket"></i></a>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
